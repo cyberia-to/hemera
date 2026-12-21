@@ -1,12 +1,12 @@
 # hemera roadmap
 
-hemera 0.4 is specified: x⁷ in every round, 12 full + 48 partial rounds, Poseidon2 reference matrices, 32-byte output, ~1,440 constraints per permutation (`specs/`). these proposals are OPTIMIZATIONS on top of the current spec — reducing constraint count further and shifting hemera's role from "hash for everything" to "trust anchor." cost figures inside individual proposals were written against 0.3 (~736 constraints per permutation) and scale with the permutation.
+hemera 0.4 is specified: x⁷ in every round, 12 full + 48 partial rounds, Poseidon2 reference matrices, 32-byte output, ~1,440 constraints per permutation (`specs/`). these projects are OPTIMIZATIONS on top of the current spec — reducing constraint count further and shifting hemera's role from "hash for everything" to "trust anchor." cost figures inside individual projects were written against 0.3 (~736 constraints per permutation) and scale with the permutation.
 
 ## status: implemented = shipped in code and spec
 
 ## implemented
 
-| proposal | what it does |
+| project | what it does |
 |----------|-------------|
 | [[inversion-sbox]] | superseded in 0.4 — x⁻¹ partial rounds (0.3); the degree argument is withdrawn (`audit/campaign.md` §3.2) |
 | [[compact-output]] | 32-byte output, single-permutation binary tree nodes |
@@ -17,18 +17,18 @@ hemera 0.4 is specified: x⁷ in every round, 12 full + 48 partial rounds, Posei
 | [[gpu-backend]] | wgpu compute shaders, u64 emulation in WGSL, batch dispatch |
 | [[zero-alloc]] | no_std core, fixed-size buffers, rs-edition compliant |
 
-## optimization proposals
+## optimization projects
 
-| proposal | in reference? | breaks hash? | target |
+| project | in reference? | breaks hash? | target |
 |----------|--------------|:------------:|--------|
 | [[partial-round-collapse]] | no | no | precompute linear evolution: 4× prover wall-clock |
 | [[constraint-free-mds]] | no | no | absorb MDS into CCS wiring: 26% fewer constraints (~544) |
 
-batched-proving, folded-sponge and algebraic challenge derivation were removed with the retired zheng design; the per-execution hemera call count belongs to [[soft3/proposals/proof-system-repair|the proof-system repair]].
+batched-proving, folded-sponge and algebraic challenge derivation were removed with the retired zheng design; the per-execution hemera call count belongs to [[soft3/projects/proof-system-repair|the proof-system repair]].
 
-## scope expansion proposals
+## scope expansion projects
 
-| proposal | in reference? | breaks hash? | target |
+| project | in reference? | breaks hash? | target |
 |----------|--------------|:------------:|--------|
 | [[erasure-coding]] | no | no | Reed-Solomon erasure coding over Goldilocks: same field, same NTT, data availability codec |
 | [[capacity-typing]] | no | no | type tags in reserved capacity slot state[14]: type-integrated hashing, type confusion prevention |
@@ -44,7 +44,7 @@ FS calls (20-round):    20 × 736 = 14,720    —
 
 ## endgame role
 
-hemera becomes the identity layer: content identity (hash), content typing (capacity), content availability (erasure). polynomial commitments handle the high-volume proof work; their openings authenticate through hemera Merkle paths, see [[soft3/proposals/proof-system-repair|the proof-system repair]].
+hemera becomes the identity layer: content identity (hash), content typing (capacity), content availability (erasure). polynomial commitments handle the high-volume proof work; their openings authenticate through hemera Merkle paths, see [[soft3/projects/proof-system-repair|the proof-system repair]].
 
 ```
 always hemera:     H(particle) identity, H(cyberlink), Fiat-Shamir challenges
@@ -55,11 +55,11 @@ always hemera:     H(particle) identity, H(cyberlink), Fiat-Shamir challenges
 
 ## cross-repo dependencies
 
-| zheng proposal | hemera interaction |
+| zheng project | hemera interaction |
 |------------------|--------------------|
-| [[soft3/proposals/proof-system-repair\|proof-system repair]] | hemera is the one hash: Merkle trees, Fiat-Shamir, program digests |
+| [[soft3/projects/proof-system-repair\|proof-system repair]] | hemera is the one hash: Merkle trees, Fiat-Shamir, program digests |
 
-| bbg proposal | hemera interaction |
+| bbg project | hemera interaction |
 |--------------|-------------------|
 | [[signal-first]] | signals content-addressed via hemera; hemera identity IS signal identity |
 
