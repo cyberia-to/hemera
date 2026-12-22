@@ -13,7 +13,7 @@
 //! systems where cryptographic guarantees are required. Use at your own risk.
 //!
 //! **Profile 0.4 is the candidate frozen for the phase-1 root chain**
-//! (genesis 2026-11-05) and the object of the public cryptanalysis campaign
+//! (not yet launched) and the object of the public cryptanalysis campaign
 //! (`audit/campaign.md`). Its outputs differ from 0.3 everywhere.
 //!
 //! ---

@@ -1,24 +1,8 @@
 # Changelog
 
-## [Unreleased]
+## [0.4.0] — unreleased (profile frozen 2026-10-16, on the default branch 2026-12-22)
 
-### Changed (breaking)
-
-- `batch::verify_batch(chunks, proof, expected_root)` checks the reconstructed root against a caller-supplied root, like `tree::verify_proof`; `proof.root` is prover-controlled and no longer trusted. CLI: `hemera verify-batch <data> <proof> <root>`
-
-### Fixed
-
-- `stream::decode` rejects a header whose declared length exceeds the buffer before allocating or computing `HEADER_SIZE + data_len` (a tampered header aborted the process instead of returning `Truncated`)
-- Invariant checks that were `debug_assert!` now hold in release builds: `StepSponge::absorb/step/squeeze`, the `stream` subtree walkers and `stream::left_subtree_chunks`; `cyber-hemera-wgsl` uses the shared `left_subtree_chunks` instead of a private copy
-- CLI: a non-ASCII hash argument of the right byte length is rejected instead of panicking on a mid-character slice
-
-### Tests
-
-- `stream_async` header mismatch, truncation and zero-length paths; `async_io` read/write/flush loops and error paths
-
-## [0.4.0] — 2026-10-16
-
-Profile 0.4: the permutation changes, every output changes. Integration line `release/0.4`; `main` stays 0.3 until the owner promotes. The 0.3 vectors are kept under `"0.3"` in `vectors/hemera.json`. Decision and evidence: `audit/campaign.md` §0, §3.2; receipt `audit/profile-0.4-2026-10.md`.
+Profile 0.4: the permutation changes, every output changes. It was integrated on `release/0.4` and came to the default branch on the owner's word of 2026-12-22, which moved the whole stack to 0.4. 0.4.0 was never published, so the fixes made on the default branch since 0.3 are part of 0.4.0 too. The 0.3 vectors are kept under `"0.3"` in `vectors/hemera.json`. Decision and evidence: `audit/campaign.md` §0, §3.2; receipt `audit/profile-0.4-2026-10.md`.
 
 ### Changed (breaking)
 
@@ -32,6 +16,17 @@ Profile 0.4: the permutation changes, every output changes. Integration line `re
 - CDC gear table regenerated (it is the hemera hash of each byte)
 - GPU mirror (`cyber-hemera-wgsl`): same profile; `gl_inv` removed
 - `vectors/hemera.json` regenerated with a `version` field; new sections for the permutation, keyed hash, derive-key, XOF, leaves, nodes, fixed-chunk and CDC roots, and the campaign's reduced-round instances
+- `batch::verify_batch(chunks, proof, expected_root)` checks the reconstructed root against a root the caller supplies, like `tree::verify_proof`; `proof.root` is controlled by the prover and is no longer trusted. CLI: `hemera verify-batch <data> <proof> <root>`
+
+### Fixed
+
+- `stream::decode` rejects a header whose declared length exceeds the buffer, before allocating or computing `HEADER_SIZE + data_len` (a tampered header used to abort the process instead of returning `Truncated`)
+- Invariant checks that were `debug_assert!` now hold in release builds: `StepSponge::absorb/step/squeeze`, the `stream` subtree walkers and `stream::left_subtree_chunks`. `cyber-hemera-wgsl` uses the shared `left_subtree_chunks` instead of a private copy
+- CLI: a non-ASCII hash argument of the right byte length is rejected instead of panicking on a mid-character slice
+
+### Tests
+
+- `stream_async`: the header mismatch, truncation and zero-length paths. `async_io`: the read, write and flush loops and their error paths
 
 ### Added
 

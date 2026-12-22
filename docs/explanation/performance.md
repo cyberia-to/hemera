@@ -16,7 +16,7 @@ hemera 0.4 against the Poseidon2 reference instance for Goldilocks t = 12 (Plonk
 | State width                  | 16 elements | 12 elements            | 1.33x |
 | Total rounds                 | 60 (12 + 48) | 30 (8 + 22)           | 2.00x |
 | Permutation field muls       | 1,728       | 736                    | 2.35x |
-| Input bytes per permutation  | 56          | 32 (rate 4 × 8 B)      | 1.75x |
+| Input bytes per permutation  | 56          | 56 (rate 8 × 7 B)      | 1.00x |
 
 measured on an Apple M4 Max, one core, shared machine (`audit/profile-0.4-2026-10.md`):
 

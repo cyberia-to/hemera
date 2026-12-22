@@ -18,7 +18,6 @@ fn gl_add(a: vec2<u32>, b: vec2<u32>) -> vec2<u32>
 fn gl_sub(a: vec2<u32>, b: vec2<u32>) -> vec2<u32>
 fn gl_mul(a: vec2<u32>, b: vec2<u32>) -> vec2<u32>
 fn gl_pow7(a: vec2<u32>) -> vec2<u32>          // the x⁷ S-box (every round in 0.4)
-fn gl_pow7(a: vec2<u32>) -> vec2<u32>           // x⁷ S-box
 fn gl_reduce(lo: u32, hi: u32) -> vec2<u32>     // modular reduction
 ```
 
