@@ -2,7 +2,7 @@
 
 ## [0.4.0] — unreleased (profile frozen 2026-10-16, on the default branch 2026-12-22)
 
-Profile 0.4: the permutation changes, every output changes. It was integrated on `release/0.4` and came to the default branch on the owner's word of 2026-12-22, which moved the whole stack to 0.4. 0.4.0 was never published, so the fixes made on the default branch since 0.3 are part of 0.4.0 too. The 0.3 vectors are kept under `"0.3"` in `vectors/hemera.json`. Decision and evidence: `audit/campaign.md` §0, §3.2; receipt `audit/profile-0.4-2026-10.md`.
+Profile 0.4: the permutation changes, every output changes. It was integrated on `release/0.4` and came to the default branch on the owner's word of 2026-12-21, which moved the whole stack to 0.4. 0.4.0 was never published, so the fixes made on the default branch since 0.3 are part of 0.4.0 too. The 0.3 vectors are kept under `"0.3"` in `vectors/hemera.json`. Decision and evidence: `audit/campaign.md` §0, §3.2; receipt `audit/profile-0.4-2026-10.md`.
 
 ### Changed (breaking)
 
